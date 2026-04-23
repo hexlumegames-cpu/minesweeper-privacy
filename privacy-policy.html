@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gizlilik Politikası | Privacy Policy — Minesweeper by Hexlume Games</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@300;400;600&display=swap');
+
+        :root {
+            --bg: #05080f;
+            --surface: #0b1120;
+            --card: #0e1628;
+            --border: rgba(0, 220, 255, 0.18);
+            --accent: #00dcff;
+            --accent2: #ff3cac;
+            --text: #c8e8ff;
+            --muted: #4a6080;
+            --font-head: 'Orbitron', monospace;
+            --font-body: 'Exo 2', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ── NOISE TEXTURE ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ── HEADER ── */
+        header {
+            text-align: center;
+            margin-bottom: 52px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-family: var(--font-head);
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: var(--font-head);
+            font-size: clamp(22px, 5vw, 36px);
+            font-weight: 900;
+            color: var(--accent);
+            text-shadow: 0 0 30px rgba(0, 220, 255, 0.4);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        .updated {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 12px;
+            color: var(--accent2);
+            border: 1px solid rgba(255, 60, 172, 0.3);
+            border-radius: 20px;
+            padding: 4px 14px;
+        }
+
+        /* ── LANG TABS ── */
+        .lang-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .lang-tab {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-family: var(--font-body);
+            font-size: 12px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-tab:hover {
+            color: var(--text);
+            border-color: var(--accent);
+        }
+
+        .lang-tab.active {
+            background: rgba(0, 220, 255, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ── SECTIONS ── */
+        .lang-section {
+            display: none;
+        }
+
+        .lang-section.active {
+            display: block;
+        }
+
+        section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.4;
+        }
+
+        h2 {
+            font-family: var(--font-head);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        ul li {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(0, 220, 255, 0.3);
+        }
+
+        a:hover {
+            border-color: var(--accent);
+        }
+
+        .highlight-box {
+            background: rgba(0, 220, 255, 0.06);
+            border: 1px solid rgba(0, 220, 255, 0.2);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 14px 0;
+            font-size: 13px;
+        }
+
+        .warn-box {
+            background: rgba(255, 183, 0, 0.06);
+            border: 1px solid rgba(255, 183, 0, 0.25);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 14px 0;
+            font-size: 13px;
+            color: #f0c060;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 52px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        footer a {
+            color: var(--muted);
+            border-color: rgba(74, 96, 128, 0.4);
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <div class="brand">Hexlume Games</div>
+            <h1>GİZLİLİK POLİTİKASI</h1>
+            <div class="subtitle">Minesweeper – Mayın Tarlası &nbsp;|&nbsp; com.hexlumegames.minesweeper</div>
+            <div class="updated">Son Güncelleme: 23 Nisan 2026</div>
+        </header>
+
+        <!-- ── LANG TABS ── -->
+        <div class="lang-tabs">
+            <button class="lang-tab active" onclick="showLang('tr',this)">🇹🇷 Türkçe</button>
+            <button class="lang-tab" onclick="showLang('en',this)">🇬🇧 English</button>
+            <button class="lang-tab" onclick="showLang('de',this)">🇩🇪 Deutsch</button>
+            <button class="lang-tab" onclick="showLang('fr',this)">🇫🇷 Français</button>
+            <button class="lang-tab" onclick="showLang('es',this)">🇪🇸 Español</button>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════
+       TÜRKÇE
+  ═══════════════════════════════════════════════════════ -->
+        <div class="lang-section active" id="sec-tr">
+
+            <section>
+                <h2>1. Genel Bakış</h2>
+                <p>Bu Gizlilik Politikası, Hexlume Games tarafından geliştirilen <strong>Minesweeper – Mayın
+                        Tarlası</strong> mobil oyununun (paket adı: <code>com.hexlumegames.minesweeper</code>)
+                    kullanıcıların kişisel verilerini nasıl işlediğini açıklamaktadır.</p>
+                <div class="highlight-box">
+                    Hexlume Games, kullanıcı gizliliğine saygı duyar. Uygulama; isim, e-posta veya telefon numarası gibi
+                    kişisel kimlik bilgilerini doğrudan toplamaz veya depolamaz.
+                </div>
+            </section>
+
+            <section>
+                <h2>2. Toplanan Veriler</h2>
+                <p>Uygulama, aşağıdaki verilerle çalışmaktadır:</p>
+                <ul>
+                    <li><strong>Reklam Tanımlayıcıları:</strong> Google AdMob reklam hizmetleri kapsamında reklam
+                        kimliği (Advertising ID) kullanılabilir.</li>
+                    <li><strong>Kullanım Verileri:</strong> Reklam gösterim ve etkileşim istatistikleri AdMob altyapısı
+                        tarafından toplanabilir.</li>
+                    <li><strong>Cihaz Bilgileri:</strong> İşletim sistemi sürümü, cihaz modeli gibi teknik bilgiler
+                        reklamcılık amaçlı anonim olarak işlenebilir.</li>
+                    <li><strong>Yerel Oyun Verisi:</strong> Skorlar, ayarlar ve oyun ilerlemesi yalnızca cihazınızda
+                        yerel olarak saklanır; sunucularımıza gönderilmez.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>3. Üçüncü Taraf Hizmetler</h2>
+                <p>Uygulama, aşağıdaki üçüncü taraf hizmetleri kullanmaktadır:</p>
+                <ul>
+                    <li><strong>Google AdMob</strong> – Reklam gösterimi ve gelir yönetimi. <a
+                            href="https://policies.google.com/privacy" target="_blank">Google Gizlilik Politikası</a>
+                    </li>
+                    <li><strong>Google UMP (User Messaging Platform)</strong> – GDPR ve ABD eyalet yasaları kapsamında
+                        kullanıcı onay yönetimi.</li>
+                    <li><strong>Google Play Hizmetleri</strong> – Uygulama dağıtımı ve güncelleme altyapısı.</li>
+                </ul>
+                <p>Bu hizmetlerin veri işleme pratikleri için ilgili Google politikalarını incelemenizi tavsiye ederiz.
+                </p>
+            </section>
+
+            <section>
+                <h2>4. Reklam ve Rıza (GDPR / KVKK)</h2>
+                <p>Uygulama, Avrupa Ekonomik Alanı (AEA) ve ilgili ABD eyaletlerindeki kullanıcılara reklamlar sunmadan
+                    önce <strong>Google UMP onay ekranı</strong> aracılığıyla açık rıza talep etmektedir.</p>
+                <ul>
+                    <li>Onay verirseniz; kişiselleştirilmiş reklamlar gösterilir.</li>
+                    <li>Onay vermezseniz; kişiselleştirilmemiş reklamlar gösterilir.</li>
+                    <li>Rıza tercihini dilediğiniz zaman <strong>uygulamayı yeniden başlatarak</strong> karşınıza çıkan
+                        Google onay ekranı üzerinden güncelleyebilirsiniz.</li>
+                </ul>
+                <div class="warn-box">
+                    KVKK kapsamında, veri işleme faaliyetlerimizin hukuki dayanağını açık rıza ve meşru menfaat
+                    oluşturmaktadır.
+                </div>
+            </section>
+
+            <section>
+                <h2>5. Çocukların Gizliliği</h2>
+                <p>Bu uygulama, 13 yaşın altındaki çocuklara yönelik değildir. Uygulama hiçbir kişisel veri
+                    toplamadığından, herhangi bir yaştaki kullanıcıya ait veri sunucularımızda bulunmamaktadır.
+                    Çocukların erişimine yönelik bir endişeniz varsa bizimle iletişime geçebilirsiniz.</p>
+            </section>
+
+            <section>
+                <h2>6. Veri Güvenliği</h2>
+                <p>Yerel cihaz verileri yalnızca uygulamanın kendi depolama alanında tutulmakta; üçüncü taraflara veya
+                    sunuculara aktarılmamaktadır. Reklam hizmetlerine iletilen veriler Google'ın endüstri standardı
+                    güvenlik altyapısı tarafından korunmaktadır.</p>
+            </section>
+
+            <section>
+                <h2>7. Kullanıcı Hakları</h2>
+                <p>Uygulama, sunucularımızda herhangi bir kişisel veri depolamadığından, erişim, düzeltme veya silme
+                    gibi klasik veri hakları bu uygulama özelinde doğrudan geçerli değildir.</p>
+                <p>Bununla birlikte, Google AdMob aracılığıyla işlenen reklam verilerine ilişkin haklarınızı (rıza geri
+                    alma dahil) <strong>cihazınızın reklam kimliği ayarlarından</strong> veya doğrudan <a
+                        href="https://myadcenter.google.com" target="_blank">Google Reklam Merkezi</a> üzerinden
+                    kullanabilirsiniz.</p>
+                <p>Herhangi bir sorunuz için: <a href="mailto:hexlumegames@gmail.com">hexlumegames@gmail.com</a></p>
+            </section>
+
+            <section>
+                <h2>8. Politika Değişiklikleri</h2>
+                <p>Bu politikayı zaman zaman güncelleyebiliriz. Değişiklikler bu sayfada yayınlanacak ve önemli
+                    değişiklikler uygulama içi bildirim ile duyurulacaktır. Uygulamayı kullanmaya devam etmeniz,
+                    güncellenen politikayı kabul ettiğiniz anlamına gelir.</p>
+            </section>
+
+            <section>
+                <h2>9. İletişim</h2>
+                <p><strong>Hexlume Games</strong><br>
+                    E-posta: <a href="mailto:hexlumegames@gmail.com">hexlumegames@gmail.com</a><br>
+                    Google Play: <a href="https://play.google.com/store/apps/developer?id=Hexlume+Games"
+                        target="_blank">Hexlume Games</a></p>
+            </section>
+
+        </div><!-- /tr -->
+
+
+        <!-- ══════════════════════════════════════════════════════
+       ENGLISH
+  ═══════════════════════════════════════════════════════ -->
+        <div class="lang-section" id="sec-en">
+
+            <section>
+                <h2>1. Overview</h2>
+                <p>This Privacy Policy describes how <strong>Minesweeper – Mayın Tarlası</strong> (package:
+                    <code>com.hexlumegames.minesweeper</code>), developed by Hexlume Games, handles your personal data.
+                </p>
+                <div class="highlight-box">
+                    Hexlume Games respects user privacy. The app does not directly collect or store personally
+                    identifiable information such as names, email addresses, or phone numbers.
+                </div>
+            </section>
+
+            <section>
+                <h2>2. Data We Work With</h2>
+                <ul>
+                    <li><strong>Advertising Identifiers:</strong> Google AdMob may use your device's Advertising ID for
+                        ad serving.</li>
+                    <li><strong>Usage Data:</strong> Ad impression and interaction statistics may be collected by
+                        AdMob's infrastructure.</li>
+                    <li><strong>Device Information:</strong> Technical details such as OS version and device model may
+                        be processed anonymously for advertising purposes.</li>
+                    <li><strong>Local Game Data:</strong> Scores, settings, and game progress are stored locally on your
+                        device only and are never sent to our servers.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>3. Third-Party Services</h2>
+                <ul>
+                    <li><strong>Google AdMob</strong> – Ad delivery and revenue management. <a
+                            href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
+                    <li><strong>Google UMP (User Messaging Platform)</strong> – Consent management under GDPR and US
+                        state privacy laws.</li>
+                    <li><strong>Google Play Services</strong> – App distribution and update infrastructure.</li>
+                </ul>
+                <p>We recommend reviewing Google's privacy policies for their data practices.</p>
+            </section>
+
+            <section>
+                <h2>4. Advertising & Consent (GDPR)</h2>
+                <p>Before showing ads to users in the European Economic Area (EEA) and certain US states, the app
+                    presents a <strong>Google UMP consent screen</strong> to request explicit consent.</p>
+                <ul>
+                    <li>If you consent: personalised ads are shown.</li>
+                    <li>If you decline: non-personalised ads are shown.</li>
+                    <li>You may update your consent preference at any time by <strong>restarting the app</strong>, which
+                        will display the Google consent screen again.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>5. Children's Privacy</h2>
+                <p>This app is not directed at children under 13. Since the app does not collect any personal data, no
+                    user data of any age is stored on our servers. If you have concerns about a child's access to the
+                    app, you are welcome to contact us.</p>
+            </section>
+
+            <section>
+                <h2>6. Data Security</h2>
+                <p>Local device data is kept solely in the app's own storage area and is not transferred to third
+                    parties or servers. Data passed to advertising services is protected by Google's industry-standard
+                    security infrastructure.</p>
+            </section>
+
+            <section>
+                <h2>7. Your Rights</h2>
+                <p>Since the app does not store any personal data on our servers, traditional data rights such as
+                    access, correction, or deletion do not directly apply to this app.</p>
+                <p>However, you can manage rights related to advertising data processed via Google AdMob — including
+                    withdrawing consent — through your <strong>device's ad ID settings</strong> or directly via <a
+                        href="https://myadcenter.google.com" target="_blank">Google Ad Center</a>.</p>
+                <p>For any questions: <a href="mailto:hexlumegames@gmail.com">hexlumegames@gmail.com</a></p>
+            </section>
+
+            <section>
+                <h2>8. Changes to This Policy</h2>
+                <p>We may update this policy from time to time. Changes will be posted on this page; significant changes
+                    will be announced via an in-app notification. Continued use of the app constitutes acceptance of the
+                    updated policy.</p>
+            </section>
+
+            <section>
+                <h2>9. Contact</h2>
+                <p><strong>Hexlume Games</strong><br>
+                    Email: <a href="mailto:hexlumegames@gmail.com">hexlumegames@gmail.com</a><br>
+                    Google Play: <a href="https://play.google.com/store/apps/developer?id=Hexlume+Games"
+                        target="_blank">Hexlume Games</a></p>
+            </section>
+
+        </div><!-- /en -->
+
+
+        <!-- ══════════════════════════════════════════════════════
+       DEUTSCH
+  ═══════════════════════════════════════════════════════ -->
+        <div class="lang-section" id="sec-de">
+
+            <section>
+                <h2>1. Übersicht</h2>
+                <p>Diese Datenschutzerklärung beschreibt, wie <strong>Minesweeper – Mayın Tarlası</strong> (Paket:
+                    <code>com.hexlumegames.minesweeper</code>), entwickelt von Hexlume Games, Ihre personenbezogenen
+                    Daten verarbeitet.</p>
+                <div class="highlight-box">
+                    Hexlume Games respektiert Ihre Privatsphäre. Die App erhebt oder speichert keine direkt
+                    identifizierbaren Informationen wie Namen, E-Mail-Adressen oder Telefonnummern.
+                </div>
+            </section>
+
+            <section>
+                <h2>2. Verarbeitete Daten</h2>
+                <ul>
+                    <li><strong>Werbe-IDs:</strong> Google AdMob kann die Werbe-ID Ihres Geräts für die Schaltung von
+                        Anzeigen nutzen.</li>
+                    <li><strong>Nutzungsdaten:</strong> Werbeeinblendungs- und Interaktionsstatistiken können von AdMob
+                        erfasst werden.</li>
+                    <li><strong>Gerätedaten:</strong> Technische Details wie Betriebssystemversion und Gerätemodell
+                        können anonym für Werbezwecke verarbeitet werden.</li>
+                    <li><strong>Lokale Spieldaten:</strong> Punkte, Einstellungen und Spielfortschritt werden
+                        ausschließlich lokal auf Ihrem Gerät gespeichert und nicht an unsere Server übertragen.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>3. Drittanbieterdienste</h2>
+                <ul>
+                    <li><strong>Google AdMob</strong> – Anzeigenschaltung und Umsatzverwaltung. <a
+                            href="https://policies.google.com/privacy?hl=de" target="_blank">Google
+                            Datenschutzerklärung</a></li>
+                    <li><strong>Google UMP (User Messaging Platform)</strong> – Einwilligungsverwaltung gemäß DSGVO und
+                        US-amerikanischen Datenschutzgesetzen.</li>
+                    <li><strong>Google Play-Dienste</strong> – App-Verteilung und Update-Infrastruktur.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>4. Werbung & Einwilligung (DSGVO)</h2>
+                <p>Bevor Nutzern im Europäischen Wirtschaftsraum (EWR) und bestimmten US-Bundesstaaten Werbung angezeigt
+                    wird, fordert die App über den <strong>Google UMP-Einwilligungsbildschirm</strong> eine
+                    ausdrückliche Einwilligung an.</p>
+                <ul>
+                    <li>Bei Einwilligung: personalisierte Werbung wird angezeigt.</li>
+                    <li>Bei Ablehnung: nicht-personalisierte Werbung wird angezeigt.</li>
+                    <li>Sie können Ihre Einwilligung jederzeit aktualisieren, indem Sie die App <strong>neu
+                            starten</strong> — der Google-Einwilligungsbildschirm erscheint dann erneut.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>5. Datenschutz für Kinder</h2>
+                <p>Diese App richtet sich nicht an Kinder unter 13 Jahren. Da die App keinerlei personenbezogene Daten
+                    erhebt, werden auf unseren Servern keine Nutzerdaten gespeichert. Bei Bedenken hinsichtlich der
+                    Nutzung durch ein Kind können Sie uns gerne kontaktieren.</p>
+            </section>
+
+            <section>
+                <h2>6. Datensicherheit</h2>
+                <p>Lokale Gerätedaten werden ausschließlich im Speicherbereich der App aufbewahrt und nicht an Dritte
+                    oder Server weitergegeben. An Werbedienste übermittelte Daten werden durch die branchenübliche
+                    Sicherheitsinfrastruktur von Google geschützt.</p>
+            </section>
+
+            <section>
+                <h2>7. Ihre Rechte</h2>
+                <p>Da die App keinerlei personenbezogene Daten auf unseren Servern speichert, gelten klassische
+                    Betroffenenrechte wie Auskunft, Berichtigung oder Löschung für diese App nicht direkt.</p>
+                <p>Rechte in Bezug auf über Google AdMob verarbeitete Werbedaten — einschließlich des Widerrufs Ihrer
+                    Einwilligung — können Sie über die <strong>Werbe-ID-Einstellungen Ihres Geräts</strong> oder direkt
+                    über das <a href="https://myadcenter.google.com" target="_blank">Google Werbezentrum</a> ausüben.
+                </p>
+                <p>Bei Fragen: <a href="mailto:hexlumegames@gmail.com">hexlumegames@gmail.com</a></p>
+            </section>
+
+            <section>
+                <h2>8. Änderungen dieser Erklärung</h2>
+                <p>Wir können diese Erklärung gelegentlich aktualisieren. Änderungen werden auf dieser Seite
+                    veröffentlicht; wesentliche Änderungen werden per In-App-Benachrichtigung angekündigt. Die weitere
+                    Nutzung der App gilt als Zustimmung zur aktualisierten Erklärung.</p>
+            </section>
+
+            <section>
+                <h2>9. Kontakt</h2>
+                <p><strong>Hexlume Games</strong><br>
+                    E-Mail: <a href="mailto:hexlumegames@gmail.com">hexlumegames@gmail.com</a><br>
+                    Google Play: <a href="https://play.google.com/store/apps/developer?id=Hexlume+Games"
+                        target="_blank">Hexlume Games</a></p>
+            </section>
+
+        </div><!-- /de -->
+
+
+        <!-- ══════════════════════════════════════════════════════
+       FRANÇAIS
+  ═══════════════════════════════════════════════════════ -->
+        <div class="lang-section" id="sec-fr">
+
+            <section>
+                <h2>1. Présentation</h2>
+                <p>Cette Politique de Confidentialité décrit la manière dont <strong>Minesweeper – Mayın
+                        Tarlası</strong> (package : <code>com.hexlumegames.minesweeper</code>), développé par Hexlume
+                    Games, traite vos données personnelles.</p>
+                <div class="highlight-box">
+                    Hexlume Games respecte la vie privée des utilisateurs. L'application ne collecte ni ne stocke
+                    directement des informations permettant votre identification personnelle, telles que noms, adresses
+                    e-mail ou numéros de téléphone.
+                </div>
+            </section>
+
+            <section>
+                <h2>2. Données Traitées</h2>
+                <ul>
+                    <li><strong>Identifiants publicitaires :</strong> Google AdMob peut utiliser l'identifiant
+                        publicitaire de votre appareil pour diffuser des annonces.</li>
+                    <li><strong>Données d'utilisation :</strong> Des statistiques d'impression et d'interaction
+                        publicitaires peuvent être collectées par l'infrastructure AdMob.</li>
+                    <li><strong>Informations sur l'appareil :</strong> Des détails techniques comme la version du
+                        système d'exploitation et le modèle de l'appareil peuvent être traités anonymement à des fins
+                        publicitaires.</li>
+                    <li><strong>Données de jeu locales :</strong> Les scores, paramètres et progressions sont stockés
+                        uniquement en local sur votre appareil et ne sont jamais envoyés à nos serveurs.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>3. Services Tiers</h2>
+                <ul>
+                    <li><strong>Google AdMob</strong> – Diffusion d'annonces et gestion des revenus. <a
+                            href="https://policies.google.com/privacy?hl=fr" target="_blank">Politique de
+                            confidentialité Google</a></li>
+                    <li><strong>Google UMP (User Messaging Platform)</strong> – Gestion du consentement conformément au
+                        RGPD et aux lois américaines sur la vie privée.</li>
+                    <li><strong>Google Play Services</strong> – Distribution et infrastructure de mise à jour.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>4. Publicité & Consentement (RGPD)</h2>
+                <p>Avant d'afficher des publicités aux utilisateurs dans l'Espace économique européen (EEE),
+                    l'application présente un <strong>écran de consentement Google UMP</strong> pour recueillir un
+                    consentement explicite.</p>
+                <ul>
+                    <li>Si vous consentez : des publicités personnalisées sont affichées.</li>
+                    <li>Si vous refusez : des publicités non personnalisées sont affichées.</li>
+                    <li>Vous pouvez mettre à jour vos préférences à tout moment en <strong>redémarrant
+                            l'application</strong> — l'écran de consentement Google s'affichera à nouveau.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>5. Protection des Mineurs</h2>
+                <p>Cette application ne s'adresse pas aux enfants de moins de 13 ans. L'application ne collectant aucune
+                    donnée personnelle, aucune donnée utilisateur n'est stockée sur nos serveurs, quel que soit l'âge.
+                    Si vous avez des inquiétudes concernant l'accès d'un enfant à l'application, n'hésitez pas à nous
+                    contacter.</p>
+            </section>
+
+            <section>
+                <h2>6. Sécurité des Données</h2>
+                <p>Les données locales de l'appareil sont conservées uniquement dans la zone de stockage de
+                    l'application et ne sont pas transférées à des tiers ou à des serveurs. Les données transmises aux
+                    services publicitaires sont protégées par l'infrastructure de sécurité standard de Google.</p>
+            </section>
+
+            <section>
+                <h2>7. Vos Droits</h2>
+                <p>L'application ne stockant aucune donnée personnelle sur nos serveurs, les droits classiques tels que
+                    l'accès, la rectification ou l'effacement ne s'appliquent pas directement à cette application.</p>
+                <p>Vous pouvez néanmoins exercer vos droits relatifs aux données publicitaires traitées via Google AdMob
+                    — y compris le retrait de votre consentement — depuis les <strong>paramètres d'identifiant
+                        publicitaire de votre appareil</strong> ou directement via le <a
+                        href="https://myadcenter.google.com" target="_blank">Centre des annonces Google</a>.</p>
+                <p>Pour toute question : <a href="mailto:hexlumegames@gmail.com">hexlumegames@gmail.com</a></p>
+            </section>
+
+            <section>
+                <h2>8. Modifications</h2>
+                <p>Nous pouvons mettre à jour cette politique de temps à autre. Les modifications seront publiées sur
+                    cette page ; les changements importants seront annoncés par une notification intégrée à
+                    l'application. La poursuite de l'utilisation de l'application vaut acceptation de la politique mise
+                    à jour.</p>
+            </section>
+
+            <section>
+                <h2>9. Contact</h2>
+                <p><strong>Hexlume Games</strong><br>
+                    E-mail : <a href="mailto:hexlumegames@gmail.com">hexlumegames@gmail.com</a><br>
+                    Google Play : <a href="https://play.google.com/store/apps/developer?id=Hexlume+Games"
+                        target="_blank">Hexlume Games</a></p>
+            </section>
+
+        </div><!-- /fr -->
+
+
+        <!-- ══════════════════════════════════════════════════════
+       ESPAÑOL
+  ═══════════════════════════════════════════════════════ -->
+        <div class="lang-section" id="sec-es">
+
+            <section>
+                <h2>1. Descripción General</h2>
+                <p>Esta Política de Privacidad describe cómo <strong>Minesweeper – Mayın Tarlası</strong> (paquete:
+                    <code>com.hexlumegames.minesweeper</code>), desarrollado por Hexlume Games, gestiona sus datos
+                    personales.</p>
+                <div class="highlight-box">
+                    Hexlume Games respeta la privacidad de los usuarios. La aplicación no recopila ni almacena
+                    directamente información de identificación personal, como nombres, direcciones de correo electrónico
+                    o números de teléfono.
+                </div>
+            </section>
+
+            <section>
+                <h2>2. Datos Tratados</h2>
+                <ul>
+                    <li><strong>Identificadores publicitarios:</strong> Google AdMob puede utilizar el identificador
+                        publicitario de su dispositivo para mostrar anuncios.</li>
+                    <li><strong>Datos de uso:</strong> La infraestructura de AdMob puede recopilar estadísticas de
+                        impresión e interacción publicitaria.</li>
+                    <li><strong>Información del dispositivo:</strong> Detalles técnicos como la versión del sistema
+                        operativo y el modelo del dispositivo pueden procesarse de forma anónima con fines
+                        publicitarios.</li>
+                    <li><strong>Datos de juego locales:</strong> Las puntuaciones, ajustes y progreso del juego se
+                        almacenan únicamente de forma local en su dispositivo y nunca se envían a nuestros servidores.
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>3. Servicios de Terceros</h2>
+                <ul>
+                    <li><strong>Google AdMob</strong> – Publicación de anuncios y gestión de ingresos. <a
+                            href="https://policies.google.com/privacy?hl=es" target="_blank">Política de privacidad de
+                            Google</a></li>
+                    <li><strong>Google UMP (User Messaging Platform)</strong> – Gestión del consentimiento según el RGPD
+                        y las leyes de privacidad de estados de EE. UU.</li>
+                    <li><strong>Google Play Services</strong> – Infraestructura de distribución y actualización de la
+                        aplicación.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>4. Publicidad y Consentimiento (RGPD)</h2>
+                <p>Antes de mostrar anuncios a usuarios en el Espacio Económico Europeo (EEE), la aplicación presenta
+                    una <strong>pantalla de consentimiento de Google UMP</strong> para solicitar consentimiento
+                    explícito.</p>
+                <ul>
+                    <li>Si acepta: se muestran anuncios personalizados.</li>
+                    <li>Si rechaza: se muestran anuncios no personalizados.</li>
+                    <li>Puede actualizar su preferencia de consentimiento en cualquier momento <strong>reiniciando la
+                            aplicación</strong>, lo que volverá a mostrar la pantalla de consentimiento de Google.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>5. Privacidad de los Menores</h2>
+                <p>Esta aplicación no está dirigida a menores de 13 años. Dado que la aplicación no recopila ningún dato
+                    personal, no se almacena ningún dato de usuario en nuestros servidores, independientemente de la
+                    edad. Si tiene alguna preocupación sobre el acceso de un menor a la aplicación, puede contactarnos.
+                </p>
+            </section>
+
+            <section>
+                <h2>6. Seguridad de los Datos</h2>
+                <p>Los datos locales del dispositivo se conservan únicamente en el área de almacenamiento de la
+                    aplicación y no se transfieren a terceros ni a servidores. Los datos transmitidos a los servicios de
+                    publicidad están protegidos por la infraestructura de seguridad estándar del sector de Google.</p>
+            </section>
+
+            <section>
+                <h2>7. Sus Derechos</h2>
+                <p>Dado que la aplicación no almacena ningún dato personal en nuestros servidores, los derechos clásicos
+                    como acceso, rectificación o eliminación no son directamente aplicables a esta aplicación.</p>
+                <p>No obstante, puede ejercer sus derechos sobre los datos publicitarios tratados a través de Google
+                    AdMob — incluida la retirada del consentimiento — desde la <strong>configuración del identificador
+                        publicitario de su dispositivo</strong> o directamente en el <a
+                        href="https://myadcenter.google.com" target="_blank">Centro de anuncios de Google</a>.</p>
+                <p>Para cualquier consulta: <a href="mailto:hexlumegames@gmail.com">hexlumegames@gmail.com</a></p>
+            </section>
+
+            <section>
+                <h2>8. Cambios en Esta Política</h2>
+                <p>Podemos actualizar esta política ocasionalmente. Los cambios se publicarán en esta página; los
+                    cambios significativos se anunciarán mediante una notificación dentro de la aplicación. El uso
+                    continuado de la aplicación constituye la aceptación de la política actualizada.</p>
+            </section>
+
+            <section>
+                <h2>9. Contacto</h2>
+                <p><strong>Hexlume Games</strong><br>
+                    Correo: <a href="mailto:hexlumegames@gmail.com">hexlumegames@gmail.com</a><br>
+                    Google Play: <a href="https://play.google.com/store/apps/developer?id=Hexlume+Games"
+                        target="_blank">Hexlume Games</a></p>
+            </section>
+
+        </div><!-- /es -->
+
+        <footer>
+            <p>© 2026 Hexlume Games — All Rights Reserved</p>
+            <p style="margin-top:8px;">
+                <a href="terms-of-service.html">Terms of Service / Kullanım Şartları</a>
+                &nbsp;·&nbsp;
+                <a href="mailto:hexlumegames@gmail.com">hexlumegames@gmail.com</a>
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        function showLang(code, btn) {
+            document.querySelectorAll('.lang-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.lang-tab').forEach(b => b.classList.remove('active'));
+            document.getElementById('sec-' + code).classList.add('active');
+            btn.classList.add('active');
+            document.getElementById('htmlRoot') && (document.documentElement.lang = code);
+        }
+    </script>
+</body>
+
+</html>
